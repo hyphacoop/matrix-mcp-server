@@ -44,7 +44,7 @@ export async function createMatrixClient(
 
   // Check for cached client first
   const cachedClient = getCachedClient(userId, homeserverUrl);
-  if (cachedClient) {
+  if (cachedClient && accessToken && cachedClient.getAccessToken() === accessToken) {
     return cachedClient;
   }
 
