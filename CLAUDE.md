@@ -26,7 +26,6 @@ This is a Matrix MCP (Model Context Protocol) server implemented in TypeScript t
 
 - JWT token verification using Keycloak's JWKS endpoint
 - Fetches user information from Keycloak userinfo endpoint
-- Handles self-signed certificates for local development
 
 ### Request Routing (`src/routes.ts`, `src/route-handlers.ts`)
 
@@ -88,7 +87,7 @@ The server provides these MCP tools (all require `matrixUserId` parameter):
 - The server is IDP-agnostic and can work with any OAuth 2.0 provider (Keycloak, Auth0, Okta, etc.)
 - Default configuration is set up for Keycloak but can be customized via environment variables
 - Matrix client credentials are now configurable via environment variables
-- All HTTPS requests use `rejectUnauthorized: false` for local development
+- Outbound HTTPS requests always verify TLS certificates. For self-signed certificates in local development, see "Self-Signed Certificates" in README.md
 
 ## API Changes
 
@@ -177,4 +176,4 @@ Connect to `http://localhost:3000/mcp`. With OAuth disabled, no authentication i
 - All Matrix client instances are ephemeral and cleaned up after operations
 - OAuth token exchange prevents direct Matrix token exposure
 - User identification derived from email in JWT token
-- Local development uses self-signed certificates (not for production)
+- Never disable TLS verification in code
