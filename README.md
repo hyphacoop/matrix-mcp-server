@@ -231,6 +231,16 @@ MATRIX_CLIENT_ID="your-matrix-client-id"
 MATRIX_CLIENT_SECRET="your-matrix-client-secret"
 ```
 
+### Self-Signed Certificates (local development)
+
+TLS certificates are always verified when connecting to the identity provider and homeserver. If yours use a self-signed or private CA certificate, tell Node to trust it when starting the server:
+
+```bash
+NODE_EXTRA_CA_CERTS=/path/to/ca.pem npm run dev
+```
+
+Set this in the shell, not in `.env`: Node reads it at startup, before `.env` is loaded. The certificate must also match the hostname you connect to (e.g. `localhost`).
+
 ## Client Integration
 
 ### Claude Code

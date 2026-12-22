@@ -70,8 +70,9 @@ export async function createMatrixClient(
     baseUrl: homeserverUrl,
     userId,
     fetchFn: async (input: any, init?: any) => {
-      const agent = new https.Agent({ rejectUnauthorized: false });
-      return fetch(input, { ...(init || {}), agent }) as any;
+      // An explicit HTTPS agent makes plain http:// homeserver URLs fail, so
+      // access tokens are never sent in cleartext.
+      return fetch(input, { ...init, agent: https.globalAgent }) as any;
     },
   });
 

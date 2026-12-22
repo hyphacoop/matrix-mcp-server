@@ -1,7 +1,6 @@
 import { AuthInfo } from "@modelcontextprotocol/sdk/server/auth/types.js";
 import jwt from "jsonwebtoken";
 import jwksClient from "jwks-rsa";
-import https from "https";
 import fetch from "node-fetch";
 
 const idpUrl = process.env.IDP_ISSUER_URL || "";
@@ -9,7 +8,6 @@ const userInfoUrl = `${idpUrl}/protocol/openid-connect/userinfo`;
 const client = jwksClient({
   jwksUri: `${idpUrl}/protocol/openid-connect/certs`,
   requestHeaders: {},
-  requestAgent: new https.Agent({ rejectUnauthorized: false }),
 });
 
 function getKey(
@@ -42,7 +40,6 @@ export async function verifyAccessToken(token: string): Promise<AuthInfo> {
           headers: {
             Authorization: `Bearer ${token}`,
           },
-          agent: new https.Agent({ rejectUnauthorized: false }),
         });
         if (resp.ok) {
           userInfo = (await resp.json()) as Record<string, unknown>;

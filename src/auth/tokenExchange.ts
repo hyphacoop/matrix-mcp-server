@@ -1,5 +1,4 @@
 import fetch from "node-fetch";
-import https from "https";
 
 /**
  * Configuration for OAuth token exchange
@@ -57,7 +56,6 @@ export async function exchangeToken(
         ).toString("base64")}`,
       },
       body: params,
-      agent: new https.Agent({ rejectUnauthorized: false }), // For local development with self-signed certs
     });
 
     if (!resp.ok) {
